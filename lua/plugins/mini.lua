@@ -92,6 +92,39 @@ MiniPairs.map("i", "<", {
 
 MiniPairs.map("i", ">", { action = "close", pair = "<>", register = { cr = false } })
 
+-- Several pairs of Chinese punctuation marks
+MiniPairs.map("i", "（", {
+  action = "open",
+  pair = "（）",
+  neigh_pattern = "\r.",
+})
+
+MiniPairs.map("i", "）", { action = "close", pair = "（）" })
+
+MiniPairs.map("i", "《", {
+  action = "open",
+  pair = "《》",
+  neigh_pattern = "\r.",
+})
+
+MiniPairs.map("i", "》", { action = "close", pair = "《》" })
+
+MiniPairs.map("i", "“", {
+  action = "open",
+  pair = "“”",
+  neigh_pattern = "\r.",
+})
+
+MiniPairs.map("i", "”", { action = "close", pair = "“”" })
+
+MiniPairs.map("i", "「", {
+  action = "open",
+  pair = "「」",
+  neigh_pattern = "\r.",
+})
+
+MiniPairs.map("i", "「」", { action = "close", pair = "「」" })
+
 -- Create symmetrical `$$` pair only in Tex files
 autocmd("FileType", {
   group = Config.augr,
