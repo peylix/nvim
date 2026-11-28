@@ -13,24 +13,34 @@ add({
   Config.gh("nvim-treesitter/nvim-treesitter-context"),
 })
 
-local ts_parser_default = {
+local ts_parsers_default = {
   "lua",
   "vim",
-  "python",
-  "javascript",
-  "typescript",
-  "html",
-  "css",
-  "c",
+  "vimdoc",
+  "query",
   "bash",
   "json",
-  "comment",
+  "toml",
+  "yaml",
+  "python",
+  "c",
+  "cpp",
+  "javascript",
+  "typescript",
+  "tsx",
+  "html",
+  "css",
   "markdown",
   "markdown_inline",
   "mermaid",
+  "typst",
+  "comment",
+  "diff",
+  "gitcommit",
+  "regex",
 }
 
-local ts_parser_reduced = {
+local ts_parsers_reduced = {
   "lua",
   "vim",
   "bash",
@@ -40,19 +50,7 @@ local ts_parser_reduced = {
   "markdown_inline",
 }
 
--- get filetype names from treesitter parser names
-local function parsers_to_filetypes(langs)
-  local filetypes = {}
-  for _, lang in ipairs(langs) do
-    for _, ft in ipairs(vim.treesitter.language.get_filetypes(lang)) do
-      table.insert(filetypes, ft)
-    end
-  end
-  return filetypes
-end
-
-local parsers = Config.profile_is_reduced and ts_parser_reduced or ts_parser_default
-local filetypes = parsers_to_filetypes(parsers)
+local parsers = Config.profile_is_reduced and ts_parsers_reduced or ts_parsers_default
 
 -- skip parser installation if tree-setter cli is not available
 if vim.fn.executable("tree-sitter") == 1 then
@@ -61,20 +59,27 @@ else
   vim.notify("Tree-sitter CLI not found. Skipping parser install.", vim.log.levels.WARN)
 end
 
+-- VimTex relies on legacy syntax
+local ts_skip = { tex = true, plaintex = true }
+
 autocmd("FileType", {
   group = Config.augr,
-  pattern = filetypes,
-  callback = function()
-    -- enable highlighting
-    local ok = pcall(vim.treesitter.start)
-    if not ok then return end
+  callback = function(args)
+    if ts_skip[args.match] then return end
 
-    -- enable folds
-    vim.wo[0][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
-    vim.wo[0][0].foldmethod = "expr"
+    local lang = vim.treesitter.language.get_lang(args.match)
+    -- language.add() returns nil (no error) when there's no parser
+    if not lang or not vim.treesitter.language.add(lang) then return end
+    if not pcall(vim.treesitter.start, args.buf, lang) then return end
 
-    -- enable indentation
-    vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+    -- only use treesitter folds/indent when the language ships those queries
+    if vim.treesitter.query.get(lang, "folds") then
+      vim.wo[0][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+      vim.wo[0][0].foldmethod = "expr"
+    end
+    if vim.treesitter.query.get(lang, "indents") then
+      vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+    end
   end,
 })
 
@@ -141,7 +146,9 @@ require("lint").linters_by_ft = {
 
 autocmd({ "FileType", "BufWritePost", "InsertLeave" }, {
   group = Config.augr,
-  callback = function() require("lint").try_lint() end,
+  callback = function()
+    require("lint").try_lint()
+  end,
 })
 
 -- conform.nvim
