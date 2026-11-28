@@ -139,6 +139,11 @@ require("lint").linters_by_ft = {
   typescript = { "oxlint" },
 }
 
+autocmd({ "FileType", "BufWritePost", "InsertLeave" }, {
+  group = Config.augr,
+  callback = function() require("lint").try_lint() end,
+})
+
 -- conform.nvim
 add({ Config.gh("stevearc/conform.nvim") })
 
