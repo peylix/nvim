@@ -3,7 +3,6 @@ if Config.profile_is_reduced then return {} end
 local map = vim.keymap.set
 local add = vim.pack.add
 local autocmd = vim.api.nvim_create_autocmd
-local usercmd = vim.api.nvim_create_user_command
 
 -- copilot.lua
 -- load it on demand
@@ -12,10 +11,11 @@ add({
   Config.gh("zbirenbaum/copilot.lua"),
 }, { load = function() end })
 
-usercmd("LoadCopilot", function()
+map("n", "<leader>ac", function()
   vim.cmd.packadd("copilot-lsp")
   vim.cmd.packadd("copilot.lua")
-end, { desc = "Load GitHub Copilot" })
+  vim.notify("Copilot loaded")
+end, { desc = "Load Copilot" })
 
 autocmd("SourcePost", {
   group = Config.augr,

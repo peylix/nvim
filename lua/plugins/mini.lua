@@ -96,7 +96,6 @@ MiniPairs.map("i", ">", { action = "close", pair = "<>", register = { cr = false
 MiniPairs.map("i", "（", {
   action = "open",
   pair = "（）",
-  neigh_pattern = "\r.",
 })
 
 MiniPairs.map("i", "）", { action = "close", pair = "（）" })
@@ -104,7 +103,6 @@ MiniPairs.map("i", "）", { action = "close", pair = "（）" })
 MiniPairs.map("i", "《", {
   action = "open",
   pair = "《》",
-  neigh_pattern = "\r.",
 })
 
 MiniPairs.map("i", "》", { action = "close", pair = "《》" })
@@ -112,7 +110,6 @@ MiniPairs.map("i", "》", { action = "close", pair = "《》" })
 MiniPairs.map("i", "“", {
   action = "open",
   pair = "“”",
-  neigh_pattern = "\r.",
 })
 
 MiniPairs.map("i", "”", { action = "close", pair = "“”" })
@@ -120,10 +117,9 @@ MiniPairs.map("i", "”", { action = "close", pair = "“”" })
 MiniPairs.map("i", "「", {
   action = "open",
   pair = "「」",
-  neigh_pattern = "\r.",
 })
 
-MiniPairs.map("i", "「」", { action = "close", pair = "「」" })
+MiniPairs.map("i", "」", { action = "close", pair = "「」" })
 
 -- Create symmetrical `$$` pair only in Tex files
 autocmd("FileType", {
@@ -231,10 +227,12 @@ require("mini.sessions").setup({
   autowrite = true,
 })
 
-local session_new = 'vim.ui.input({ prompt = "Session name: " }, MiniSessions.write)'
-
 map("n", "<leader>sd", '<cmd>lua MiniSessions.select("delete")<CR>', { desc = "Delete" })
-map("n", "<leader>sn", "<cmd>lua " .. session_new .. "<CR>", { desc = "New" })
+map("n", "<leader>sn", function()
+  vim.ui.input({ prompt = "Session name: " }, function(n)
+    if n and n ~= "" then MiniSessions.write(n) end
+  end)
+end, { desc = "New" })
 map("n", "<leader>sr", '<cmd>lua MiniSessions.select("read")<CR>', { desc = "Read" })
 map("n", "<leader>sw", "<cmd>lua MiniSessions.write()<CR>", { desc = "Write current" })
 

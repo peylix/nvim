@@ -121,7 +121,7 @@ end, { desc = "Man Pages" })
 
 -- Notifications
 map("n", "<leader>fn", function()
-  Snacks.picker.notifications()
+  MiniNotify.show_history()
 end, { desc = "Notifications" })
 
 -- Old Files (recent files)

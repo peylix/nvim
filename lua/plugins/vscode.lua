@@ -84,6 +84,35 @@ MiniPairs.map("i", "<", {
 
 MiniPairs.map("i", ">", { action = "close", pair = "<>", register = { cr = false } })
 
+-- Several pairs of Chinese punctuation marks
+MiniPairs.map("i", "（", {
+  action = "open",
+  pair = "（）",
+})
+
+MiniPairs.map("i", "）", { action = "close", pair = "（）" })
+
+MiniPairs.map("i", "《", {
+  action = "open",
+  pair = "《》",
+})
+
+MiniPairs.map("i", "》", { action = "close", pair = "《》" })
+
+MiniPairs.map("i", "“", {
+  action = "open",
+  pair = "“”",
+})
+
+MiniPairs.map("i", "”", { action = "close", pair = "“”" })
+
+MiniPairs.map("i", "「", {
+  action = "open",
+  pair = "「」",
+})
+
+MiniPairs.map("i", "」", { action = "close", pair = "「」" })
+
 -- Create symmetrical `$$` pair only in Tex files
 vim.api.nvim_create_autocmd("FileType", {
   group = Config.augr,
@@ -150,51 +179,55 @@ map(
 )
 
 -- dial.nvim
+local dial_loaded = false
 local function dial(fn)
   return function()
-    add({ Config.gh("monaqa/dial.nvim") })
-    local augend = require("dial.augend")
-    require("dial.config").augends:register_group({
-      default = {
-        augend.integer.alias.decimal, -- nonnegative decimal number
-        augend.integer.alias.decimal_int, -- nonnegative and negative decimal number
-        augend.integer.alias.hex, -- nonnegative hex number
-        augend.constant.alias.bool, -- boolean value (true <-> false)
-        augend.constant.alias.Bool,
-        augend.constant.alias.en_weekday, -- Mon, Tue, ..., Sat, Sun
-        augend.constant.alias.en_weekday_full,
-        augend.semver.alias.semver, -- semantic versions
-        -- date (2022/02/19, etc.)
-        augend.date.new({
-          pattern = "%Y/%m/%d",
-          default_kind = "day",
-        }),
-        augend.hexcolor.new({
-          case = "prefer_upper",
-        }),
-      },
-    })
-    require("dial.config").augends:on_filetype({
-      markdown = {
-        augend.integer.alias.decimal,
-        augend.integer.alias.decimal_int,
-        augend.integer.alias.hex,
-        augend.constant.alias.en_weekday,
-        augend.constant.alias.en_weekday_full,
-        augend.semver.alias.semver,
-        augend.date.new({
-          pattern = "%Y/%m/%d",
-          default_kind = "day",
-        }),
-        augend.constant.new({
-          elements = { "[ ]", "[x]" },
-          word = false,
-          cyclic = true,
-        }),
-        augend.misc.alias.markdown_header,
-      },
-      fn(),
-    })
+    if not dial_loaded then
+      add({ Config.gh("monaqa/dial.nvim") })
+      local augend = require("dial.augend")
+      require("dial.config").augends:register_group({
+        default = {
+          augend.integer.alias.decimal, -- nonnegative decimal number
+          augend.integer.alias.decimal_int, -- nonnegative and negative decimal number
+          augend.integer.alias.hex, -- nonnegative hex number
+          augend.constant.alias.bool, -- boolean value (true <-> false)
+          augend.constant.alias.Bool,
+          augend.constant.alias.en_weekday, -- Mon, Tue, ..., Sat, Sun
+          augend.constant.alias.en_weekday_full,
+          augend.semver.alias.semver, -- semantic versions
+          -- date (2022/02/19, etc.)
+          augend.date.new({
+            pattern = "%Y/%m/%d",
+            default_kind = "day",
+          }),
+          augend.hexcolor.new({
+            case = "prefer_upper",
+          }),
+        },
+      })
+      require("dial.config").augends:on_filetype({
+        markdown = {
+          augend.integer.alias.decimal,
+          augend.integer.alias.decimal_int,
+          augend.integer.alias.hex,
+          augend.constant.alias.en_weekday,
+          augend.constant.alias.en_weekday_full,
+          augend.semver.alias.semver,
+          augend.date.new({
+            pattern = "%Y/%m/%d",
+            default_kind = "day",
+          }),
+          augend.constant.new({
+            elements = { "[ ]", "[x]" },
+            word = false,
+            cyclic = true,
+          }),
+          augend.misc.alias.markdown_header,
+        },
+      })
+      dial_loaded = true
+    end
+    fn()
   end
 end
 

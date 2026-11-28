@@ -6,9 +6,6 @@ return {
     "--clang-tidy",
     -- "--header-insertion=never",
   },
-  capabilities = {
-    offsetEncoding = "utf-8",
-  },
   filetypes = { "c", "cpp", "objc", "objcpp", "cuda" },
   root_markers = {
     ".clangd",

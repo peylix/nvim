@@ -86,11 +86,10 @@ add({ Config.gh("Punity122333/hexinspector.nvim") }, { load = function() end })
 -- csvview.nvim
 autocmd("FileType", {
   group = Config.augr,
-  pattern = "csv",
-  once = true,
+  pattern = { "csv", "tsv" },
   callback = function(args)
     add({ Config.gh("hat0uma/csvview.nvim") })
 
-    vim.api.nvim_exec_autocmds("FileType", { pattern = args.match })
+    require("csvview").enable()
   end,
 })

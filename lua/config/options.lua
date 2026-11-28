@@ -1,5 +1,4 @@
 local o = vim.o
-local wo = vim.wo
 local g = vim.g
 local opt = vim.opt
 
@@ -21,7 +20,7 @@ o.colorcolumn = "+1" -- draw column on the right of maximum width
 o.cursorline = true -- enable current line highlighting
 o.linebreak = true -- wrap lines at "breakat" if "warp" is set
 o.number = true
-wo.relativenumber = true
+o.relativenumber = true
 o.pumborder = "single" -- use border in popup menu
 o.pumheight = 10 -- limit the height of a popup menu
 o.pummaxwidth = 100 -- limit the maximum width of the popup menu
