@@ -189,11 +189,6 @@ if not Config.profile_is_reduced then
       })
 
       vim.g.vimtex_view_method = "skim"
-      -- Snacks integration
-      map("n", "<localleader>lt", function()
-        return require("vimtex.snacks").toc()
-      end, { desc = "Search in VimTex" })
-
       vim.api.nvim_exec_autocmds("FileType", { pattern = args.match })
     end,
   })

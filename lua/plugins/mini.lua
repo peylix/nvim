@@ -141,7 +141,6 @@ local miniclue = require("mini.clue")
 Config.leader_group_clues = {
   { mode = "n", keys = "<leader>a", desc = "+AI" },
   { mode = "n", keys = "<leader>b", desc = "+Buffer" },
-  { mode = "n", keys = "<leader>e", desc = "+Explore" },
   { mode = "n", keys = "<leader>f", desc = "+Find" },
   { mode = "n", keys = "<leader>g", desc = "+Git" },
   { mode = "n", keys = "<leader>l", desc = "+Language" },
@@ -178,7 +177,6 @@ miniclue.setup({
   triggers = {
     { mode = { "n", "x" }, keys = "<Leader>" }, -- Leader triggers
     { mode = { "n", "x" }, keys = "<localleader>" }, -- Leader triggers
-    { mode = "n", keys = "\\" }, -- mini.basics
     { mode = { "n", "x" }, keys = "]" },
     { mode = { "n", "x" }, keys = "[" },
     -- { mode = "i", keys = "<C-x>" }, -- Built-in completion

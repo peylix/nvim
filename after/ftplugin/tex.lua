@@ -30,3 +30,8 @@ map("x", "k", "gk", opts_local)
 -- map('n', '$', 'g$', opts_local)
 -- map({'x','o'}, '0', 'g0', opts_local)
 -- map({'x','o'}, '$', 'g$', opts_local)
+
+-- Snacks integration
+map("n", "<localleader>lt", function()
+  return require("vimtex.snacks").toc()
+end, { buffer = true, desc = "Search in VimTex" })

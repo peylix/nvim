@@ -25,10 +25,10 @@ map("x", "<leader>/", "gc", { remap = true, desc = "Toggle comment selection" })
 map("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
 
 -- Window related operations
-map({ "n", "t" }, "<C-h>", "<C-w>h", { desc = "Left window" })
-map({ "n", "t" }, "<C-j>", "<C-w>j", { desc = "Down window" })
-map({ "n", "t" }, "<C-k>", "<C-w>k", { desc = "Up window" })
-map({ "n", "t" }, "<C-l>", "<C-w>l", { desc = "Right window" })
+map({ "n", "t" }, "<C-h>", "<Cmd>wincmd h<CR>", { desc = "Left window" })
+map({ "n", "t" }, "<C-j>", "<Cmd>wincmd j<CR>", { desc = "Down window" })
+map({ "n", "t" }, "<C-k>", "<Cmd>wincmd k<CR>", { desc = "Up window" })
+map({ "n", "t" }, "<C-l>", "<Cmd>wincmd l<CR>", { desc = "Right window" })
 
 map("n", "|", "<cmd>vsplit<CR>", { desc = "Vertical split" })
 map("n", "\\", "<cmd>split<CR>", { desc = "Horizontal split" })
