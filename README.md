@@ -4,7 +4,7 @@ My personal Neovim config.
 
 ## Dependencies
 
-1. Neovim 0.12+ (required by `vim.pack`, `ui2`, etc.)
+1. Neovim 0.13+
 2. `git`
 3. `curl`
 4. `ripgrep`
