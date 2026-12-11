@@ -2,11 +2,11 @@ local autocmd = vim.api.nvim_create_autocmd
 local usercmd = vim.api.nvim_create_user_command
 
 -- highlight yanked/put lines
-autocmd({"TextYankPost", "TextPutPost"}, {
+autocmd({ "TextYankPost", "TextPutPost" }, {
   group = Config.augr,
   pattern = "*",
   callback = function()
-    vim.hl.hl_op({higroup='IncSearch', timeout=200})
+    vim.hl.hl_op({ higroup = "IncSearch", timeout = 200 })
   end,
   desc = "Highlight selection on yank",
 })

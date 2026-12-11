@@ -1,9 +1,6 @@
 {
   "Template": {
-    "prefix": [
-      "template",
-      "\\template"
-    ],
+    "prefix": ["template", "\\template"],
     "body": [
       "%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Define Article %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%",
       "\\documentclass{article}",
@@ -73,239 +70,118 @@
     "description": "Use the default template which includes a variety of packages and declared-commands. The template will also automatically generate the title and author, as well as date, and will formate the document."
   },
   "Large Summation": {
-    "prefix": [
-      "sumlarge",
-      "\\sumlarge"
-    ],
-    "body": [
-      "\\displaystyle\\sum_{$1}^{$2}$3"
-    ],
+    "prefix": ["sumlarge", "\\sumlarge"],
+    "body": ["\\displaystyle\\sum_{$1}^{$2}$3"],
     "description": "Insert a large summation notation."
   },
   "Inline Summation": {
-    "prefix": [
-      "suminline",
-      "\\suminline"
-    ],
-    "body": [
-      "\\sum_{$1}^{$2}$3"
-    ],
+    "prefix": ["suminline", "\\suminline"],
+    "body": ["\\sum_{$1}^{$2}$3"],
     "description": "Insert an inline summation notation, (only in the cases when the environment is inline math environment)."
   },
   "Inline Math": {
-    "prefix": [
-      "mathinline",
-      "\\mathinline"
-    ],
-    "body": [
-      "\\$ $1 \\$$0"
-    ],
+    "prefix": ["mathinline", "\\mathinline"],
+    "body": ["\\$ $1 \\$$0"],
     "description": "Insert inline Math Environment."
   },
   "Centered Math": {
-    "prefix": [
-      "mathcentered",
-      "\\mathcentered"
-    ],
-    "body": [
-      "\\$$ $0 \\$$"
-    ],
+    "prefix": ["mathcentered", "\\mathcentered"],
+    "body": ["\\$$ $0 \\$$"],
     "description": "Insert centered Math Environment."
   },
   "Section": {
-    "prefix": [
-      "section",
-      "\\section"
-    ],
-    "body": [
-      "\\section{$1}$0"
-    ],
+    "prefix": ["section", "\\section"],
+    "body": ["\\section{$1}$0"],
     "description": "Insert a new section."
   },
   "Subsection": {
-    "prefix": [
-      "subsection",
-      "\\subsection"
-    ],
-    "body": [
-      "\\subsection{$1}$0"
-    ],
+    "prefix": ["subsection", "\\subsection"],
+    "body": ["\\subsection{$1}$0"],
     "description": "Insert a new subsection."
   },
   "Header": {
-    "prefix": [
-      "header",
-      "\\header",
-      "##"
-    ],
+    "prefix": ["header", "\\header", "##"],
     "body": "\\section*{$1}$0",
     "description": "Insert a section without index."
   },
   "Header Small": {
-    "prefix": [
-      "headersmall",
-      "\\headersmall",
-      "###"
-    ],
+    "prefix": ["headersmall", "\\headersmall", "###"],
     "body": "\\subsection*{$1}$0",
     "description": "Insert a subsection without index."
   },
   "Italic Text": {
-    "prefix": [
-      "italic",
-      "\\italic",
-      "*"
-    ],
+    "prefix": ["italic", "\\italic", "*"],
     "body": "\\textit{$1}$0",
     "description": "Insert italic text."
   },
   "Bold Text": {
-    "prefix": [
-      "bold",
-      "\\bold",
-      "**"
-    ],
+    "prefix": ["bold", "\\bold", "**"],
     "body": "\\textbf{$1}$0",
     "description": "Insert bold text."
   },
   "Bold Italic Text": {
-    "prefix": [
-      "bolditalic",
-      "\\bolditalic",
-      "***"
-    ],
+    "prefix": ["bolditalic", "\\bolditalic", "***"],
     "body": "\\textbf{\\textit{$1}}$0",
     "description": "Insert bold italic text."
   },
   "Itemize": {
-    "prefix": [
-      "- ",
-      "\\itemize",
-      "itemize"
-    ],
-    "body": [
-      "\\begin{itemize}",
-      "\t\\item $1",
-      "\\end{itemize}$0"
-    ]
+    "prefix": ["- ", "\\itemize", "itemize"],
+    "body": ["\\begin{itemize}", "\t\\item $1", "\\end{itemize}$0"]
   },
   "Up": {
-    "prefix": [
-      "to",
-      "\\to"
-    ],
-    "body": [
-      "^ {$1}$0"
-    ],
+    "prefix": ["to", "\\to"],
+    "body": ["^ {$1}$0"],
     "description": "Superscript notation, as well as the power notation."
   },
   "Theorem": {
-    "prefix": [
-      "theorem",
-      "\\theorem"
-    ],
-    "body": [
-      "\\begin{theorem}[${1:name of the theorem}]",
-      "\t$0",
-      "\\end{theorem}"
-    ],
+    "prefix": ["theorem", "\\theorem"],
+    "body": ["\\begin{theorem}[${1:name of the theorem}]", "\t$0", "\\end{theorem}"],
     "description": "Insert a theorem, whose style is already defined in the template. The serial number is automatically generated according to the section."
   },
   "Problem": {
-    "prefix": [
-      "problem",
-      "\\problem"
-    ],
-    "body": [
-      "\\begin{problem}[${1:name of the problem}]",
-      "\t$0",
-      "\\end{problem}"
-    ],
+    "prefix": ["problem", "\\problem"],
+    "body": ["\\begin{problem}[${1:name of the problem}]", "\t$0", "\\end{problem}"],
     "description": "Insert a problem, whose style is already defined in the template. The serial number is automatically generated according to the section."
   },
   "Indent": {
-    "prefix": [
-      "tab",
-      "\\tab"
-    ],
-    "body": [
-      "\\indent "
-    ],
+    "prefix": ["tab", "\\tab"],
+    "body": ["\\indent "],
     "description": "The equivalent of \"\\t\", also known as \"Tab\""
   },
   "Definition": {
-    "prefix": [
-      "definition",
-      "\\definition"
-    ],
-    "body": [
-      "\\begin{definition}[${1:name of the definition}]",
-      "\t$0",
-      "\\end{definition}"
-    ],
+    "prefix": ["definition", "\\definition"],
+    "body": ["\\begin{definition}[${1:name of the definition}]", "\t$0", "\\end{definition}"],
     "description": "Insert a definition, whose style is already defined in the template. The serial number is automatically generated according to the section."
   },
   "Proof": {
-    "prefix": [
-      "proof",
-      "\\proof"
-    ],
-    "body": [
-      "\\begin{proof}[Proof ${1:Other Information}]",
-      "\t$0",
-      "\\end{proof}"
-    ],
+    "prefix": ["proof", "\\proof"],
+    "body": ["\\begin{proof}[Proof ${1:Other Information}]", "\t$0", "\\end{proof}"],
     "description": "Insert a proof, whose style is already defined in the template. The serial number is automatically generated according to the section."
   },
   "Large Integral": {
-    "prefix": [
-      "integrallarge",
-      "\\integrallarge"
-    ],
-    "body": [
-      "\\displaystyle\\int_{$1}^{$2}$3"
-    ],
+    "prefix": ["integrallarge", "\\integrallarge"],
+    "body": ["\\displaystyle\\int_{$1}^{$2}$3"],
     "description": "Insert large integral notation."
   },
   "Inline Integral": {
-    "prefix": [
-      "integralinline",
-      "\\integralinline"
-    ],
-    "body": [
-      "\\int_{$1}^{$2}$3"
-    ],
+    "prefix": ["integralinline", "\\integralinline"],
+    "body": ["\\int_{$1}^{$2}$3"],
     "description": "Insert inline integral notation, (only in the cases when the environment is inline math environment)."
   },
   "Inline Fraction": {
-    "prefix": [
-      "fractioninline",
-      "\\fractioninline"
-    ],
-    "body": [
-      "\\frac{$1}{$2}$0"
-    ],
+    "prefix": ["fractioninline", "\\fractioninline"],
+    "body": ["\\frac{$1}{$2}$0"],
     "description": [
       "Insert inline fraction notation, (only in the cases when the environment is inline math environment)."
     ]
   },
   "Large Fraction": {
-    "prefix": [
-      "fractionlarge",
-      "\\fractionlarge"
-    ],
-    "body": [
-      "\\displaystyle\\frac{$1}{$2}$0"
-    ],
-    "description": [
-      "Insert large fraction notation"
-    ]
+    "prefix": ["fractionlarge", "\\fractionlarge"],
+    "body": ["\\displaystyle\\frac{$1}{$2}$0"],
+    "description": ["Insert large fraction notation"]
   },
   "Create 2D Plot environment": {
-    "prefix": [
-      "plotenvironment2d",
-      "\\plotenvironment2d"
-    ],
+    "prefix": ["plotenvironment2d", "\\plotenvironment2d"],
     "body": [
       "\\begin{tikzpicture}",
       "\\begin{axis}[",
@@ -324,10 +200,7 @@
     "description": "Create a 2DPlot Environment of pgfplots. The style declarations are already included in the snippet."
   },
   "Plot 2D Graph": {
-    "prefix": [
-      "plotgraph2d",
-      "\\plotgraph2d"
-    ],
+    "prefix": ["plotgraph2d", "\\plotgraph2d"],
     "body": [
       "\\addplot [",
       "\tdomain=${1:-10}:${2:10},",
@@ -341,10 +214,7 @@
     "description": "Plot a 2D Graph in the 2D graph environment, noted that this can also be used in the 3D environment."
   },
   "Plot Circle 2D": {
-    "prefix": [
-      "plotcircle2d",
-      "\\plotcircle2d"
-    ],
+    "prefix": ["plotcircle2d", "\\plotcircle2d"],
     "body": [
       "\\addplot [",
       "\tdomain=0:2*3.14159265,",
@@ -357,10 +227,7 @@
     "description": "Plot a 2D Circle in the 2D graph environment, noted that this can also be used in the 3D environment."
   },
   "Plot Line 2D": {
-    "prefix": [
-      "plotline2d",
-      "\\plotline2d"
-    ],
+    "prefix": ["plotline2d", "\\plotline2d"],
     "body": [
       "\\addplot [",
       "\tdomain=${4:x1}:${5:x2},",
@@ -373,10 +240,7 @@
     "description": "Plot a 2D Line in the 2D graph environment, noted that this can also be used in the 3D environment."
   },
   "Plot Ellipse 2D": {
-    "prefix": [
-      "plotellipse2d",
-      "\\plotellipse2d"
-    ],
+    "prefix": ["plotellipse2d", "\\plotellipse2d"],
     "body": [
       "\\addplot [",
       "\tdomain=0:2*3.14159265,",
@@ -389,10 +253,7 @@
     "description": "Plot a 2D Ellipse in the 2D graph environment, noted that this can also be used in the 3D environment."
   },
   "Plot Quadratic Function 2D by Point": {
-    "prefix": [
-      "plotquadraticfunction2dbypoint",
-      "\\plotquadraticfunction2dbypoint"
-    ],
+    "prefix": ["plotquadraticfunction2dbypoint", "\\plotquadraticfunction2dbypoint"],
     "body": [
       "\\addplot [",
       "\tdomain=${4:x1}:${5:x2},",
@@ -405,10 +266,7 @@
     "description": "Plot a 2D graph of a quadratic function in the 2D graph environment by the given extrema, noted that this can also be used in the 3D environment."
   },
   "Plot Smooth Curve By Point Set": {
-    "prefix": [
-      "plotsmoothcurvebypointset",
-      "\\plotsmoothcurvebypointset"
-    ],
+    "prefix": ["plotsmoothcurvebypointset", "\\plotsmoothcurvebypointset"],
     "body": [
       "\\addplot+[smooth]",
       "coordinates",
@@ -419,10 +277,7 @@
     "description": "Plot a Smooth Curve by point set (2D)."
   },
   "Create 3D Plot Environment": {
-    "prefix": [
-      "plotenvironment3d",
-      "\\plotenvironment3d"
-    ],
+    "prefix": ["plotenvironment3d", "\\plotenvironment3d"],
     "body": [
       "\\begin{tikzpicture}",
       "\\begin{axis}[",
@@ -443,10 +298,7 @@
     "description": "Create a 3DPlot Environment of pgfplots. The style declarations are already included in the snippet."
   },
   "Plot 3D Graph": {
-    "prefix": [
-      "plotgraph3d",
-      "\\plotgraph3d"
-    ],
+    "prefix": ["plotgraph3d", "\\plotgraph3d"],
     "body": [
       "\\addplot3[",
       "\t${1|surf,mesh|},",
@@ -458,35 +310,18 @@
     "description": "Plot a 3D Graph in the 3D graph environment created."
   },
   "Create Align* Environment in Text": {
-    "prefix": [
-      "aligntext",
-      "\\aligntext"
-    ],
-    "body": [
-      "\\begin{align*}",
-      "\t$1",
-      "\\end{align*}$0"
-    ],
+    "prefix": ["aligntext", "\\aligntext"],
+    "body": ["\\begin{align*}", "\t$1", "\\end{align*}$0"],
     "description": "Create an align environment when the context is in the text environment."
   },
   "Insert Problem Solving Index": {
-    "prefix": [
-      "problemindex",
-      "\\problemindex"
-    ],
-    "body": [
-      "\\noindent\\textbf{$1} $0"
-    ],
+    "prefix": ["problemindex", "\\problemindex"],
+    "body": ["\\noindent\\textbf{$1} $0"],
     "description": "Insert problem solving index format."
   },
   "Insert Solution Notation": {
-    "prefix": [
-      "solution",
-      "\\solution"
-    ],
-    "body": [
-      "\\textit{ Sol. }"
-    ],
+    "prefix": ["solution", "\\solution"],
+    "body": ["\\textit{ Sol. }"],
     "description": "Insert italic 'Sol.'"
   }
 }
