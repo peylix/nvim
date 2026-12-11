@@ -1,6 +1,5 @@
 local o = vim.o
 local g = vim.g
-local opt = vim.opt
 
 -- General
 g.mapleader = " "
@@ -46,7 +45,7 @@ o.titlestring = '%{fnamemodify(getcwd(),":t")}' -- set the title to current work
 
 o.list = true -- show whitespace characters
 
-opt.listchars = {
+o.listchars = {
   tab = "  ",
   nbsp = "␣", -- show non-breaking spaces as ␣
   -- trail = '•', -- show trailing spaces as •
@@ -88,12 +87,3 @@ if vim.fn.has("linux") == 1 then g.clipboard = "xclip" end
 
 -- use ~/.config/spell/en.utf-8.add
 o.spellfile = vim.fn.stdpath("config") .. "/spell/en.utf-8.add"
-
--- disable some plugins
-g.loaded_netrw = 1
-g.loaded_netrwPlugin = 1
-g.loaded_gzip = 1
-g.loaded_tar = 1
-g.loaded_tarPlugin = 1
-g.loaded_zip = 1
-g.loaded_zipPlugin = 1

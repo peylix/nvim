@@ -1,24 +1,15 @@
 local autocmd = vim.api.nvim_create_autocmd
 local usercmd = vim.api.nvim_create_user_command
 
--- highlight yanked lines
-autocmd("TextYankPost", {
+-- highlight yanked/put lines
+autocmd({"TextYankPost", "TextPutPost"}, {
   group = Config.augr,
   pattern = "*",
   callback = function()
-    vim.highlight.on_yank({ higroup = "IncSearch", timeout = 200 })
+    vim.hl.hl_op({higroup='IncSearch', timeout=200})
   end,
   desc = "Highlight selection on yank",
 })
-
--- User commands for vim.pack
-usercmd("PackUpdate", function()
-  vim.pack.update()
-end, { desc = "Update plugins" })
-
-usercmd("PackCheck", function()
-  vim.pack.update(nil, { offline = true })
-end, { desc = "Check for plugin states" })
 
 -- Command for starting a headless Neovim server
 local address_default = "127.0.0.1:5567"
