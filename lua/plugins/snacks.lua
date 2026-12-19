@@ -66,7 +66,17 @@ end, { desc = "Marks" })
 
 -- Search config files
 map("n", "<leader>fa", function()
-  Snacks.picker.files({ cwd = vim.fn.stdpath("config"), confirm = "edit_tab" })
+  local config_dir = vim.fn.stdpath("config")
+  Snacks.picker.files({
+    cwd = config_dir,
+    confirm = function(picker)
+      -- open in a new tab, then set that tab's directory
+      Snacks.picker.actions.jump(picker, nil, { cmd = "tab" })
+      vim.schedule(function()
+        vim.cmd.tcd(config_dir)
+      end)
+    end,
+  })
 end, { desc = "Find config files" })
 
 -- Buffers
