@@ -23,6 +23,49 @@ require("mini.files").setup({
   },
 })
 
+-- Image preview support (with Snacks.image)
+autocmd("User", {
+  group = Config.augr,
+  pattern = "MiniFilesWindowUpdate",
+  callback = function(ev)
+    local win, buf = ev.data.win_id, ev.data.buf_id
+
+    -- clean the previous image manually
+    local prev = vim.w[win].minifiles_image_buf
+    if prev and prev ~= buf then
+      Snacks.image.placement.clean(prev)
+      vim.w[win].minifiles_image_buf = nil
+    end
+
+    -- in case the event get triggered for every explorer window, use the path of this one
+    local state = MiniFiles.get_explorer_state() or { windows = {} }
+    local this = vim.iter(state.windows):find(function(w)
+      return w.win_id == win
+    end)
+    local path = this and this.path
+    if not path or vim.fn.filereadable(path) ~= 1 then return end
+    if not Snacks.image.supports_file(path) then return end
+
+    -- avoid mini.files shrinking previews of binary files to one line on every update
+    vim.api.nvim_win_resize(win, -1, math.floor(vim.o.lines * 0.6))
+
+    -- avoid loading the same image
+    if prev == buf then return end
+    vim.w[win].minifiles_image_buf = buf
+    Snacks.image.buf.attach(buf, { src = path })
+
+    -- Clean when the window is closed (mini.files deletes the buffer right after)
+    autocmd("BufWinLeave", {
+      group = Config.augr,
+      buffer = buf,
+      once = true,
+      callback = function()
+        Snacks.image.placement.clean(buf)
+      end,
+    })
+  end,
+})
+
 map("n", "<leader>E", function()
   MiniFiles.open()
 end, { desc = "Explore (working dir)" })
@@ -38,6 +81,7 @@ map("n", "<leader>e", function()
 end, { desc = "Explore" })
 
 autocmd("User", {
+  group = Config.augr,
   pattern = "MiniFilesBufferCreate",
   callback = function(args)
     local buf_id = args.data.buf_id
@@ -156,6 +200,32 @@ miniclue.setup({
   -- (uses `desc` field from the mapping; takes precedence over custom clue).
   window = {
     delay = 0,
+    -- wrapped when the width exceeds max_width
+    config = function(buf_id)
+      local max_width = 50
+      local lines = vim.api.nvim_buf_get_lines(buf_id, 0, -1, false)
+      local width = vim.iter(lines):map(vim.fn.strdisplaywidth):fold(0, math.max) + 1
+      if width > max_width then
+        -- mini.clue sets 'nowrap' and one row per clue after this returns, so fix both afterwards
+        vim.schedule(function()
+          local win = vim.fn.bufwinid(buf_id)
+          if win == -1 then return end
+          vim.wo[win].wrap = true
+          -- align with the standard format of mini.clues
+          -- i.e. "<key> | <desc>"
+          local desc_col = vim.fn.strdisplaywidth(lines[1]:match("^.-│ ") or " ")
+          vim.wo[win].breakindent = true
+          vim.wo[win].breakindentopt = "shift:" .. (desc_col - 1)
+          local height = vim.api.nvim_win_text_height(win, {}).all
+          vim.api.nvim_win_set_config(
+            win,
+            { height = math.min(height, vim.o.lines - vim.o.cmdheight - 4) }
+          )
+          vim.cmd("redraw")
+        end)
+      end
+      return { width = math.min(width, max_width), border = "double" }
+    end,
   },
   clues = {
     -- This is defined in 'keymaps.lua' with Leader group descriptions
