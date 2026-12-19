@@ -87,3 +87,6 @@ if vim.fn.has("linux") == 1 then g.clipboard = "xclip" end
 
 -- use ~/.config/spell/en.utf-8.add
 o.spellfile = vim.fn.stdpath("config") .. "/spell/en.utf-8.add"
+
+-- disable built-in directory browser
+g.loaded_nvim_dir_plugin = 1
